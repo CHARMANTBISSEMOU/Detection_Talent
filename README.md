@@ -37,6 +37,8 @@ dotnet run --project src/UltimateTalent.Api
 dotnet run --project src/UltimateTalent.Desktop
 ```
 
+Une fois l’API démarrée, le terminal affiche le lien complet vers Swagger. Si le port 5080 est déjà occupé par UltimateTalent, l’instance active répond sur [Swagger](http://localhost:5080/swagger).
+
 `init-db.ps1` génère un mot de passe aléatoire au premier lancement, démarre PostgreSQL, applique les migrations incluses et configure la connexion dans les User Secrets de l'API. Vous pouvez relancer le script pour appliquer les nouvelles migrations. Il réutilise le fichier `.env` et le volume PostgreSQL existants.
 
 ### Démonstration et base commune au groupe

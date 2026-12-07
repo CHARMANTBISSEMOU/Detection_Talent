@@ -19,6 +19,7 @@ $etatExistant = $null # Cherche si une instance répond déjà sur l'adresse dem
 try { $etatExistant = Invoke-RestMethod -Uri $adresseControle -TimeoutSec 2 } catch {} # Seuls les retours HTTP valides comptent ici.
 if ($etatExistant.databaseReachable -and -not $ReinitialiserBaseVierge) { # Détecte une instance saine avant de relancer PostgreSQL.
     Write-Host "L'API UltimateTalent est deja disponible sur $UrlApi." # Informe que le serveur demandé est déjà prêt.
+    Write-Host "Swagger : $($UrlApi.TrimEnd('/'))/swagger" # Affiche le lien de l'instance déjà ouverte.
     exit 0 # Garde le serveur actuel en place.
 }
 
@@ -83,6 +84,7 @@ for ($essai = 0; $essai -lt 40; $essai++) { # Attend que l'API ait démarré et 
     try { $etat = Invoke-RestMethod -Uri $adresseControle -TimeoutSec 2 } catch { $etat = $null } # Vérifie aussi la connexion effective à PostgreSQL.
     if ($etat.databaseReachable) { # Confirme que le client peut utiliser l'API et sa base.
         Write-Host "API UltimateTalent disponible sur $UrlApi. Journal : $journalApi" # Affiche l'adresse et l'emplacement du journal.
+        Write-Host "Swagger : $($UrlApi.TrimEnd('/'))/swagger" # Affiche le lien complet après vérification du serveur.
         exit 0 # Laisse le serveur fonctionner en arrière-plan.
     }
     Start-Sleep -Milliseconds 500 # Évite de saturer le serveur pendant son initialisation.
