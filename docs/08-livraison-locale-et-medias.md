@@ -46,7 +46,7 @@ Sur le poste de l'entraîneur autorisé à saisir les matchs ou valider les anno
 ## 4. Médias inclus pour la démonstration
 
 - **33 portraits fictifs générés**, un par profil. Les fichiers PNG sont nommés d'après les identifiants stables des joueurs. Le serveur les installe automatiquement au démarrage en mode démonstration, et le paquet Windows les utilise également hors ligne.
-- **Trois animations tactiques MP4**, pour le centre de Nolan Avelis, l'interception d'Ilyas Vernac et l'arrêt de Milan Orsel. Chaque animation dure huit secondes et porte la mention « Simulation tactique ». Les fiches permettent d'ajouter ou de remplacer les clips par des vidéos générées à partir des [prompts](07-prompts-videos-demonstration.md).
+- **Six animations tactiques MP4** de huit secondes, identifiées par la mention « Simulation tactique ». Les fiches proposent le centre de Nolan Avelis, l'interception d'Ilyas Vernac, l'arrêt de Milan Orsel, la passe verticale de Joël Denari, le pressing de Rayan Solven et le tir contré par Jules Ardel. Les [prompts](07-prompts-videos-demonstration.md) permettent aussi de produire des variantes photoréalistes.
 - **Annotations**. Les suggestions sont simulées localement et restent soumises à validation humaine. Le branchement réel de Gemini reste à réaliser.
 
 Les ressources intégrées sont versionnées dans `src/UltimateTalent.Api/MediasDemonstration`. En mode démonstration, l'API copie les fichiers manquants dans le stockage configuré par `Medias:DossierStockage`, par défaut `App_Data/medias` sous sa racine de contenu. Un fichier déjà personnalisé est conservé au redémarrage. Les vidéos sont servies avec les requêtes HTTP par plage pour permettre le positionnement temporel.

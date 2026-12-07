@@ -45,7 +45,9 @@ Sur le serveur du groupe, fournir un serveur PostgreSQL joignable et configurer 
 
 Chaque membre utilisera la même adresse API via `ULTIMATETALENT_API_URL`. Configurer l'adresse HTTPS et l'accès réseau sur le serveur commun. Le paquet d'installation du poste client pourra fournir cette adresse. Les réglages PostgreSQL restent sur le serveur.
 
-Le mode démonstration inclut un portrait fictif pour chacun des 33 joueurs et trois animations tactiques MP4. Le client Windows embarque les mêmes ressources pour sa démonstration hors ligne. [Guide de livraison et des médias](docs/08-livraison-locale-et-medias.md)
+Le mode démonstration inclut un portrait fictif pour chacun des 33 joueurs et six animations tactiques MP4. Le client Windows embarque les mêmes ressources pour sa démonstration hors ligne. [Guide de livraison et des médias](docs/08-livraison-locale-et-medias.md)
+
+Sur le poste Windows qui héberge la démonstration avec PostgreSQL local, `powershell -ExecutionPolicy Bypass -File scripts/demarrer-serveur-demo.ps1 -ArrierePlan` lance le serveur, attend qu’il réponde sur le port 5080 et l’y laisse actif après la fermeture du terminal. Le script affiche le journal de démarrage et réutilise la base existante.
 
 Dans la fenêtre Desktop, le bouton « Vérifier la connexion à l'API » interroge `GET /api/v1/health`.
 Pour pointer vers une autre API : variable d'environnement `ULTIMATETALENT_API_URL`.
