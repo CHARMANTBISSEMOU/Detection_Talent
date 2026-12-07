@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             x:Class="UltimateTalent.Desktop.Views.PageIndisponibleView"
+             x:DataType="vm:PageIndisponibleViewModel">
+  <!-- Page centrée pour un module encore en préparation. -->
+  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" MaxWidth="440">
+    <TextBlock Text="{Binding Titre}" FontSize="28" FontWeight="SemiBold" Foreground="#E6EDF3" HorizontalAlignment="Center"/> <!-- Titre du module. -->
+    <TextBlock Text="{Binding Message}" FontSize="14" Foreground="#9FB0C3" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/> <!-- Message d'état. -->
+    <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,8,0,0"> <!-- Encadré de rappel. -->
+      <TextBlock Text="Ce module sera livré lors d'une prochaine étape." Foreground="#22C55E" TextWrapping="Wrap" TextAlignment="Center"/> <!-- Rappel de disponibilité. -->
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             xmlns:contracts="using:UltimateTalent.Shared.Contracts"
+             x:Class="UltimateTalent.Desktop.Views.JoueursView"
+             x:DataType="vm:JoueursViewModel">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="24,20,24,20"> <!-- En-tête, formulaire, filtres, résumé, contenu. -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel Grid.Column="0" Spacing="6">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBlock Text="Joueurs" FontSize="28" FontWeight="Bold" Foreground="#E6EDF3" VerticalAlignment="Center"/>
+          <Border Background="#14532D" CornerRadius="10" Padding="10,3" VerticalAlignment="Center">
+            <TextBlock Text="Démonstration" Foreground="#22C55E" FontSize="12"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="Parcourez les effectifs et ouvrez une fiche pour voir son historique." Foreground="#9FB0C3" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="＋ Nouveau joueur" Command="{Binding OuvrirFormulaireCreationCommand}" IsVisible="{Binding !FormulaireCreationOuvert}" VerticalAlignment="Center"/>
+    </Grid>
+
+    <!-- Formulaire de création. -->
+    <Border Grid.Row="1" IsVisible="{Binding FormulaireCreationOuvert}" Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,16,0,12">
+      <StackPanel Spacing="10">
+        <TextBlock Text="Nouveau joueur" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Prénom" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouveauPrenom}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Nom" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouveauNom}"/>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Date de naissance (AAAA-MM-JJ)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouvelleDateNaissance}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Club (choisi ou saisi)" Foreground="#9FB0C3" FontSize="12"/>
+            <TextBox Text="{Binding NouveauClub}" Watermark="Nom du club (ex. Étoile de Mavelle FC)"/>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Numéro" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouveauNumero}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Poste principal" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding Postes}" SelectedItem="{Binding PostePrincipalNouveau}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Poste secondaire" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding PostesSecondaires}" SelectedItem="{Binding PosteSecondaireNouveau}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Pied fort" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding PiedOptions}" SelectedItem="{Binding PiedFortNouveau}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Taille (cm)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouvelleTaille}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Poids (kg)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouveauPoids}"/>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Nationalité" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouvelleNationalite}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Ville" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouvelleVille}"/>
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+            <TextBlock Text="Niveau" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding NiveauxOptions}" SelectedItem="{Binding NiveauNouveau}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+            <TextBlock Text="Biographie" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding NouvelleBiographie}" AcceptsReturn="True"/>
+          </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="Choisir une photo…" Click="ChoisirPortraitNouveau_Click"/>
+          <TextBlock Text="{Binding NouveauPortraitChemin}" FontSize="11" Foreground="#7DD3FC" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="Créer le joueur" Command="{Binding CreerNouveauJoueurCommand}"/>
+          <Button Content="Annuler" Command="{Binding FermerFormulaireCreationCommand}"/>
+          <TextBlock Text="{Binding MessageFormulaire}" FontSize="12" Foreground="#FBBF24" VerticalAlignment="Center"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Filtres par équipe et par poste. -->
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,16,0,8">
+      <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+        <TextBlock Text="Équipe" Foreground="#9FB0C3" FontSize="12"/>
+        <ComboBox ItemsSource="{Binding EquipesFiltre}" SelectedItem="{Binding EquipeSelectionnee}" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="contracts:EquipeResume">
+              <TextBlock Text="{Binding Nom}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+        <TextBlock Text="Poste" Foreground="#9FB0C3" FontSize="12"/>
+        <ComboBox ItemsSource="{Binding Postes}" SelectedItem="{Binding PosteSelectionne}" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:OptionPoste">
+              <TextBlock Text="{Binding Libelle}"/> <!-- Libellé français du poste. -->
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+    </Grid>
+
+    <!-- Résumé de l'effectif affiché. -->
+    <TextBlock Grid.Row="3" Text="{Binding ResumeEffectif}" Foreground="#7DD3FC" FontSize="13" Margin="0,0,0,12"/> <!-- Compteur et provenance. -->
+
+    <!-- Contenu : états superposés. -->
+    <Grid Grid.Row="4">
+      <StackPanel IsVisible="{Binding EstEnChargement}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
+        <ProgressBar IsIndeterminate="True" Width="220" Height="4"/>
+        <TextBlock Text="Chargement des joueurs…" Foreground="#9FB0C3" HorizontalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel IsVisible="{Binding AuUneErreur}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" MaxWidth="420">
+        <TextBlock Text="Une erreur est survenue" Foreground="#F87171" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding MessageErreur}" Foreground="#9FB0C3" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel IsVisible="{Binding AucunResultat}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+        <TextBlock Text="Aucun joueur ne correspond aux filtres." Foreground="#9FB0C3" FontSize="16" HorizontalAlignment="Center"/>
+      </StackPanel>
+      <ListBox IsVisible="{Binding AfficherListe}" ItemsSource="{Binding Joueurs}" SelectedItem="{Binding JoueurSelectionne}" Background="Transparent" BorderThickness="0">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:JoueurItemViewModel">
+            <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,4">
+              <Grid ColumnDefinitions="44,*,Auto">
+                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="22" Background="#1D2A38" ClipToBounds="True" VerticalAlignment="Center">
+                  <Grid>
+                    <Image Source="{Binding ImagePortrait}" IsVisible="{Binding PortraitDisponible}" Stretch="UniformToFill" Width="44" Height="44"/>
+                    <TextBlock IsVisible="{Binding !PortraitDisponible}" Text="{Binding Initiale}" FontSize="16" FontWeight="Bold" Foreground="#22C55E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{Binding NomComplet}" FontSize="15" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                  <TextBlock Text="{Binding Club}" FontSize="12" Foreground="#9FB0C3"/>
+                  <TextBlock IsVisible="{Binding APosteSecondaire}" Text="{Binding PosteSecondaireAffiche}" FontSize="11" Foreground="#7DD3FC"/> <!-- Poste secondaire éventuel. -->
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="4">
+                  <Border Background="#14263A" CornerRadius="6" Padding="8,2" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding Poste}" FontSize="11" Foreground="#7DD3FC"/>
+                  </Border>
+                  <TextBlock Text="{Binding NumeroAffiche}" FontSize="12" Foreground="#9FB0C3" HorizontalAlignment="Right"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+  </Grid>
+</UserControl>

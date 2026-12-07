@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             x:Class="UltimateTalent.Desktop.Views.ComparaisonView"
+             x:DataType="vm:ComparaisonViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="24,20,24,20"> <!-- En-tête, sélecteurs, contenu. -->
+    <StackPanel Grid.Row="0" Spacing="6"> <!-- En-tête. -->
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <TextBlock Text="Comparaison" FontSize="28" FontWeight="Bold" Foreground="#E6EDF3" VerticalAlignment="Center"/>
+        <Border Background="#14532D" CornerRadius="10" Padding="10,3" VerticalAlignment="Center">
+          <TextBlock Text="Démonstration" Foreground="#22C55E" FontSize="12"/>
+        </Border>
+      </StackPanel>
+      <TextBlock Text="Deux joueurs du même poste, côte à côte. Un tiret signifie « non relevé » ; un zéro est une valeur mesurée." Foreground="#9FB0C3" FontSize="13" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- Sélecteurs : poste puis les deux joueurs. -->
+    <Grid Grid.Row="1" ColumnDefinitions="*,*,*" Margin="0,16,0,8">
+      <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+        <TextBlock Text="Poste" Foreground="#9FB0C3" FontSize="12"/>
+        <ComboBox ItemsSource="{Binding Postes}" SelectedItem="{Binding PosteSelectionne}" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:OptionPoste">
+              <TextBlock Text="{Binding Libelle}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="4" Margin="5,0">
+        <TextBlock Text="Joueur A" Foreground="#38BDF8" FontSize="12" FontWeight="SemiBold"/>
+        <ComboBox ItemsSource="{Binding Candidats}" SelectedItem="{Binding JoueurA}" HorizontalAlignment="Stretch"/>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="4" Margin="10,0,0,0">
+        <TextBlock Text="Joueur B" Foreground="#22C55E" FontSize="12" FontWeight="SemiBold"/>
+        <ComboBox ItemsSource="{Binding Candidats}" SelectedItem="{Binding JoueurB}" HorizontalAlignment="Stretch"/>
+      </StackPanel>
+    </Grid>
+
+    <ScrollViewer Grid.Row="2" Margin="0,4,0,0">
+      <StackPanel Spacing="12">
+        <!-- Bandeau de contexte. -->
+        <Border Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="10" Padding="12">
+          <TextBlock Text="{Binding BandeauContexte}" Foreground="#7DD3FC" FontSize="13" TextWrapping="Wrap"/>
+        </Border>
+
+        <ProgressBar IsIndeterminate="True" Height="4" IsVisible="{Binding EstEnChargement}"/>
+
+        <!-- Deux cartes d'identité côte à côte. -->
+        <Grid IsVisible="{Binding DuelPret}" ColumnDefinitions="*,*">
+          <Border Grid.Column="0" Background="#121923" BorderBrush="#38BDF8" BorderThickness="2" CornerRadius="12" Padding="16" Margin="0,0,6,0"> <!-- Carte Joueur A. -->
+            <StackPanel Spacing="8">
+              <TextBlock Text="Joueur A" Foreground="#38BDF8" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding JoueurA.NomComplet}" FontSize="20" FontWeight="Bold" Foreground="#E6EDF3"/>
+              <TextBlock Text="{Binding JoueurA.NumeroEtClub}" FontSize="13" Foreground="#9FB0C3"/>
+              <TextBlock Text="{Binding JoueurA.PosteLibelle}" FontSize="13" Foreground="#7DD3FC"/>
+              <TextBlock Text="{Binding JoueurA.MinutesEtMatchs}" FontSize="12" Foreground="#C9D4E0"/>
+              <Border Background="{Binding JoueurA.CouleurStatut}" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding JoueurA.StatutLibelle}" FontSize="11" Foreground="{Binding JoueurA.TexteCouleurStatut}"/>
+              </Border>
+              <TextBlock Text="{Binding JoueurA.ScoreAffiche}" FontSize="34" FontWeight="Bold" Foreground="#38BDF8"/>
+              <Button Content="Ouvrir la fiche de A" Command="{Binding OuvrirFicheACommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Background="#121923" BorderBrush="#22C55E" BorderThickness="2" CornerRadius="12" Padding="16" Margin="6,0,0,0"> <!-- Carte Joueur B. -->
+            <StackPanel Spacing="8">
+              <TextBlock Text="Joueur B" Foreground="#22C55E" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding JoueurB.NomComplet}" FontSize="20" FontWeight="Bold" Foreground="#E6EDF3"/>
+              <TextBlock Text="{Binding JoueurB.NumeroEtClub}" FontSize="13" Foreground="#9FB0C3"/>
+              <TextBlock Text="{Binding JoueurB.PosteLibelle}" FontSize="13" Foreground="#7DD3FC"/>
+              <TextBlock Text="{Binding JoueurB.MinutesEtMatchs}" FontSize="12" Foreground="#C9D4E0"/>
+              <Border Background="{Binding JoueurB.CouleurStatut}" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding JoueurB.StatutLibelle}" FontSize="11" Foreground="{Binding JoueurB.TexteCouleurStatut}"/>
+              </Border>
+              <TextBlock Text="{Binding JoueurB.ScoreAffiche}" FontSize="34" FontWeight="Bold" Foreground="#22C55E"/>
+              <Button Content="Ouvrir la fiche de B" Command="{Binding OuvrirFicheBCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Critères face à face. -->
+        <ItemsControl IsVisible="{Binding DuelPret}" ItemsSource="{Binding CriteresDuel}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DuelCritereItem">
+              <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,3">
+                <Grid ColumnDefinitions="190,*,190">
+                  <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ValeurA}" Foreground="{Binding CouleurValeurA}" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Right"/>
+                    <Border Background="#1F2A37" CornerRadius="3" Height="8" Width="140" HorizontalAlignment="Right">
+                      <Border Background="{Binding CouleurValeurA}" CornerRadius="3" Height="8" Width="{Binding LargeurBarreA}" HorizontalAlignment="Right"/>
+                    </Border>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10,0">
+                    <TextBlock Text="{Binding Libelle}" Foreground="#E6EDF3" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Ponderation}" Foreground="#9FB0C3" FontSize="11" HorizontalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ValeurB}" Foreground="{Binding CouleurValeurB}" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Left"/>
+                    <Border Background="#1F2A37" CornerRadius="3" Height="8" Width="140" HorizontalAlignment="Left">
+                      <Border Background="{Binding CouleurValeurB}" CornerRadius="3" Height="8" Width="{Binding LargeurBarreB}" HorizontalAlignment="Left"/>
+                    </Border>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

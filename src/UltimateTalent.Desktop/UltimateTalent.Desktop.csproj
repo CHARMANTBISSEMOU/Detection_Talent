@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>UltimateTalent.Desktop</RootNamespace>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup><!-- Réutilise les mêmes portraits et clips que le serveur quand le client est hors ligne. -->
+    <None Include="..\UltimateTalent.Api\MediasDemonstration\**\*" Link="MediasDemonstration\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UltimateTalent.Domain\UltimateTalent.Domain.csproj" />
+    <ProjectReference Include="..\UltimateTalent.Application\UltimateTalent.Application.csproj" />
+    <ProjectReference Include="..\UltimateTalent.Shared\UltimateTalent.Shared.csproj" />
+  </ItemGroup>
+</Project>

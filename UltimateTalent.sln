@@ -1,0 +1,57 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Domain", "src\UltimateTalent.Domain\UltimateTalent.Domain.csproj", "{9A9C7867-2F99-4F38-9BF1-49835A75F78B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Application", "src\UltimateTalent.Application\UltimateTalent.Application.csproj", "{EA141C3C-0D10-4FCE-99E1-8CF967BD9E2E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Infrastructure", "src\UltimateTalent.Infrastructure\UltimateTalent.Infrastructure.csproj", "{D2974398-3CA4-4168-82B2-4BE3E3BE5695}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Api", "src\UltimateTalent.Api\UltimateTalent.Api.csproj", "{DA301FE3-17B5-4132-8A21-40A76291F72D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Shared", "src\UltimateTalent.Shared\UltimateTalent.Shared.csproj", "{7925119B-92D0-454C-8785-417CF170C2FD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.Desktop", "src\UltimateTalent.Desktop\UltimateTalent.Desktop.csproj", "{71AFF963-AF20-45E5-AAB4-6C4289963953}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UltimateTalent.UnitTests", "tests\UltimateTalent.UnitTests\UltimateTalent.UnitTests.csproj", "{A1664D4F-CA6C-4B9F-B1F1-AFE9E1B9518C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9A9C7867-2F99-4F38-9BF1-49835A75F78B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A9C7867-2F99-4F38-9BF1-49835A75F78B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A9C7867-2F99-4F38-9BF1-49835A75F78B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A9C7867-2F99-4F38-9BF1-49835A75F78B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA141C3C-0D10-4FCE-99E1-8CF967BD9E2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA141C3C-0D10-4FCE-99E1-8CF967BD9E2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA141C3C-0D10-4FCE-99E1-8CF967BD9E2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA141C3C-0D10-4FCE-99E1-8CF967BD9E2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2974398-3CA4-4168-82B2-4BE3E3BE5695}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2974398-3CA4-4168-82B2-4BE3E3BE5695}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2974398-3CA4-4168-82B2-4BE3E3BE5695}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2974398-3CA4-4168-82B2-4BE3E3BE5695}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA301FE3-17B5-4132-8A21-40A76291F72D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA301FE3-17B5-4132-8A21-40A76291F72D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA301FE3-17B5-4132-8A21-40A76291F72D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA301FE3-17B5-4132-8A21-40A76291F72D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7925119B-92D0-454C-8785-417CF170C2FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7925119B-92D0-454C-8785-417CF170C2FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7925119B-92D0-454C-8785-417CF170C2FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7925119B-92D0-454C-8785-417CF170C2FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71AFF963-AF20-45E5-AAB4-6C4289963953}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71AFF963-AF20-45E5-AAB4-6C4289963953}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71AFF963-AF20-45E5-AAB4-6C4289963953}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71AFF963-AF20-45E5-AAB4-6C4289963953}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1664D4F-CA6C-4B9F-B1F1-AFE9E1B9518C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1664D4F-CA6C-4B9F-B1F1-AFE9E1B9518C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1664D4F-CA6C-4B9F-B1F1-AFE9E1B9518C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1664D4F-CA6C-4B9F-B1F1-AFE9E1B9518C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

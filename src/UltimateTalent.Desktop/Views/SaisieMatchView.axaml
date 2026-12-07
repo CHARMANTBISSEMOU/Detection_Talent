@@ -1,0 +1,172 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             xmlns:contracts="using:UltimateTalent.Shared.Contracts"
+             x:Class="UltimateTalent.Desktop.Views.SaisieMatchView"
+             x:DataType="vm:SaisieMatchViewModel">
+  <ScrollViewer Margin="24,20,24,20">
+    <StackPanel Spacing="16" MaxWidth="920">
+      <!-- En-tête. -->
+      <StackPanel Spacing="6">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBlock Text="Saisie de match" FontSize="28" FontWeight="Bold" Foreground="#E6EDF3" VerticalAlignment="Center"/>
+          <Border Background="#14532D" CornerRadius="10" Padding="10,3" VerticalAlignment="Center">
+            <TextBlock Text="Démonstration" Foreground="#22C55E" FontSize="12"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="Saisissez ou corrigez les faits d'une rencontre : score, prestations individuelles, puis recalcul du classement." Foreground="#9FB0C3" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <!-- Rencontre existante. -->
+      <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="16">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Rencontre existante" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Match" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding Matchs}" SelectedItem="{Binding MatchSelectionne}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Buts domicile" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding ButsDomicileTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,10,0">
+              <TextBlock Text="Buts extérieur" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding ButsExterieurTexte}"/>
+            </StackPanel>
+            <Button Grid.Column="2" Content="Enregistrer le score" Command="{Binding EnregistrerScoreMatchCommand}" VerticalAlignment="Bottom"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Créer une nouvelle rencontre. -->
+      <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="16">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Créer une nouvelle rencontre" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Équipe domicile" Foreground="#9FB0C3" FontSize="12"/>
+              <ComboBox ItemsSource="{Binding Equipes}" SelectedItem="{Binding NouvelleDomicile}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="contracts:EquipeResume">
+                    <TextBlock Text="{Binding Nom}"/>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Équipe extérieure" Foreground="#9FB0C3" FontSize="12"/>
+              <ComboBox ItemsSource="{Binding Equipes}" SelectedItem="{Binding NouvelleExterieure}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="contracts:EquipeResume">
+                    <TextBlock Text="{Binding Nom}"/>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Date (AAAA-MM-JJ)" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding NouvelleDateTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,10,0">
+              <TextBlock Text="Score domicile" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding NouveauScoreDomicile}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Score extérieur" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding NouveauScoreExterieur}"/>
+            </StackPanel>
+          </Grid>
+          <Button Content="Créer le match" Command="{Binding CreerNouveauMatchCommand}" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Prestation du joueur. -->
+      <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="16">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Prestation du joueur" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Joueur" Foreground="#9FB0C3" FontSize="12"/>
+            <ComboBox ItemsSource="{Binding Participations}" SelectedItem="{Binding ParticipationSelectionnee}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Poste joué" Foreground="#9FB0C3" FontSize="12"/>
+              <ComboBox ItemsSource="{Binding Postes}" SelectedItem="{Binding PosteJoueSelectionne}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:OptionPoste">
+                    <TextBlock Text="{Binding Libelle}"/>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Minutes jouées" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding MinutesTexte}"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Text="Champ vide = statistique non relevée ; zéro = valeur mesurée." Foreground="#9FB0C3" FontSize="12" TextWrapping="Wrap"/>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Buts" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding ButsTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Passes décisives" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding PassesDecisivesTexte}"/>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Tirs tentés" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding TirsTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Tirs cadrés" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding TirsCadresTexte}"/>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Duels tentés" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding DuelsTentesTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Duels gagnés" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding DuelsGagnesTexte}"/>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Passes tentées" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding PassesTenteesTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Passes réussies" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding PassesReussiesTexte}"/>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+              <TextBlock Text="Arrêts (gardien)" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding ArretsTexte}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+              <TextBlock Text="Tirs cadrés subis (gardien)" Foreground="#9FB0C3" FontSize="12"/>
+              <TextBox Text="{Binding TirsSubisTexte}"/>
+            </StackPanel>
+          </Grid>
+          <Button Content="Enregistrer la participation" Command="{Binding EnregistrerParticipationCommand}" HorizontalAlignment="Left" IsEnabled="{Binding !EstOccupe}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Statut et raccourci vers le classement. -->
+      <Border Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="10" Padding="14">
+        <TextBlock Text="{Binding MessageStatut}" Foreground="{Binding CouleurStatut}" FontSize="13" TextWrapping="Wrap"/>
+      </Border>
+      <Button Content="Voir le classement recalculé" Command="{Binding VoirClassementRecalculeCommand}" HorizontalAlignment="Left"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

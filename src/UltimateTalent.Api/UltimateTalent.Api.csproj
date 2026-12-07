@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>ultimatetalent-api-dev</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup><!-- Inclut les médias fictifs avec chaque version locale ou publiée du serveur. -->
+    <None Update="MediasDemonstration\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UltimateTalent.Application\UltimateTalent.Application.csproj" />
+    <ProjectReference Include="..\UltimateTalent.Infrastructure\UltimateTalent.Infrastructure.csproj" />
+    <ProjectReference Include="..\UltimateTalent.Shared\UltimateTalent.Shared.csproj" />
+  </ItemGroup>
+</Project>

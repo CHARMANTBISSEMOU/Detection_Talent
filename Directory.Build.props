@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Autorise l'exécution automatique sur un runtime .NET plus récent (ex. .NET 10) si .NET 8 est absent du poste. -->
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <Product>UltimateTalent</Product>
+    <Authors>UltimateTalent</Authors>
+  </PropertyGroup>
+</Project>

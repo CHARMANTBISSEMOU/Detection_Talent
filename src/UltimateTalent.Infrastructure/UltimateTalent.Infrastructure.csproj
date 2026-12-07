@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UltimateTalent.Application\UltimateTalent.Application.csproj" />
+    <ProjectReference Include="..\UltimateTalent.Domain\UltimateTalent.Domain.csproj" />
+  </ItemGroup>
+</Project>

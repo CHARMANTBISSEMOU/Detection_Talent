@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\UltimateTalent.Domain\UltimateTalent.Domain.csproj" />
+  </ItemGroup>
+</Project>

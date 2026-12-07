@@ -1,0 +1,363 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             xmlns:contracts="using:UltimateTalent.Shared.Contracts"
+             x:Class="UltimateTalent.Desktop.Views.FicheJoueurView"
+             x:DataType="vm:FicheJoueurViewModel">
+  <Grid RowDefinitions="Auto,*" Margin="24,20,24,20">
+    <!-- Barre de retour et de modification. -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+      <Button Content="Retour" Command="{Binding RevenirCommand}" HorizontalAlignment="Left"/>
+      <Button Content="Modifier le profil" Command="{Binding OuvrirEditionCommand}" IsVisible="{Binding !EstEnEdition}" HorizontalAlignment="Left"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Margin="0,12,0,0"> <!-- Défilement du contenu long. -->
+      <StackPanel Spacing="16">
+        <!-- Chargement. -->
+        <StackPanel IsVisible="{Binding EstEnChargement}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Margin="0,40,0,0">
+          <ProgressBar IsIndeterminate="True" Width="220" Height="4"/> <!-- Barre de progression. -->
+          <TextBlock Text="Chargement de la fiche…" Foreground="#9FB0C3" HorizontalAlignment="Center"/> <!-- Texte de progression. -->
+        </StackPanel>
+
+        <!-- Erreur. -->
+        <StackPanel IsVisible="{Binding AuUneErreur}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" Margin="0,40,0,0">
+          <TextBlock Text="Une erreur est survenue" Foreground="#F87171" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+          <TextBlock Text="{Binding MessageErreur}" Foreground="#9FB0C3" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Fiche introuvable. -->
+        <StackPanel IsVisible="{Binding FicheIndisponible}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" Margin="0,40,0,0">
+          <TextBlock Text="Fiche indisponible" Foreground="#F87171" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+          <TextBlock Text="Ce joueur ne dispose pas d'une fiche publique." Foreground="#9FB0C3" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Fiche chargée. -->
+        <StackPanel IsVisible="{Binding AfficherFiche}" Spacing="16">
+          <!-- Identité. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18"> <!-- Carte d'identité. -->
+            <Grid ColumnDefinitions="96,*,Auto">
+              <StackPanel Grid.Column="0" Spacing="6">
+                <Border Width="96" Height="96" CornerRadius="12" Background="#1D2A38" ClipToBounds="True"> <!-- Conteneur portrait. -->
+                  <Grid>
+                    <Image Source="{Binding ImagePortrait}" IsVisible="{Binding PortraitDisponible}" Stretch="UniformToFill" Width="96" Height="96"/> <!-- Portrait réel. -->
+                    <StackPanel IsVisible="{Binding PortraitAbsent}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <TextBlock Text="{Binding Initiale}" FontSize="32" FontWeight="Bold" Foreground="#22C55E" HorizontalAlignment="Center"/> <!-- Avatar de secours. -->
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <TextBlock IsVisible="{Binding PortraitAbsent}" Text="Portrait attendu" FontSize="11" Foreground="#9FB0C3" HorizontalAlignment="Center"/>
+                <Button Content="Ajouter / changer la photo…" Click="ChoisirPortrait_Click" HorizontalAlignment="Center"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Spacing="5">
+                <TextBlock Text="{Binding NomComplet}" FontSize="24" FontWeight="Bold" Foreground="#E6EDF3"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Border Background="#14263A" CornerRadius="6" Padding="8,3">
+                    <TextBlock Text="{Binding PostePrincipal}" FontSize="12" Foreground="#7DD3FC"/>
+                  </Border>
+                  <TextBlock Text="{Binding NumeroAffiche}" FontSize="13" Foreground="#9FB0C3" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Club}" FontSize="14" Foreground="#22C55E"/>
+                <TextBlock Text="{Binding PosteSecondaire}" FontSize="12" Foreground="#9FB0C3"/>
+                <TextBlock Text="{Binding VolumeDonneesResume}" FontSize="12" Foreground="#7DD3FC"/>
+              </StackPanel>
+              <Border Grid.Column="2" Background="#14532D" CornerRadius="10" Padding="10,4" VerticalAlignment="Top"> <!-- Pastille démonstration. -->
+                <TextBlock Text="Démonstration" Foreground="#22C55E" FontSize="12"/>
+              </Border>
+            </Grid>
+          </Border>
+
+          <!-- Panneau d'édition du profil. -->
+          <Border IsVisible="{Binding EstEnEdition}" Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Modifier le profil" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Prénom" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionPrenom}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Nom" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionNom}"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Date de naissance (AAAA-MM-JJ)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionDateNaissance}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Club" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionClub}"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Numéro" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionNumero}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Poste principal" Foreground="#9FB0C3" FontSize="12"/>
+                  <ComboBox ItemsSource="{Binding PostesEdition}" SelectedItem="{Binding PostePrincipalEdition}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Poste secondaire" Foreground="#9FB0C3" FontSize="12"/>
+                  <ComboBox ItemsSource="{Binding PostesSecondairesEdition}" SelectedItem="{Binding PosteSecondaireEdition}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Pied fort" Foreground="#9FB0C3" FontSize="12"/>
+                  <ComboBox ItemsSource="{Binding PiedsEdition}" SelectedItem="{Binding PiedFortEdition}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Taille (cm)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionTaille}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Poids (kg)" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionPoids}"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Nationalité" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionNationalite}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Ville" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionVille}"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                  <TextBlock Text="Catégorie d'âge" Foreground="#9FB0C3" FontSize="12"/>
+                  <ComboBox ItemsSource="{Binding CategoriesEdition}" SelectedItem="{Binding EditionCategorieAge}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="10,0,0,0">
+                  <TextBlock Text="Niveau" Foreground="#9FB0C3" FontSize="12"/>
+                  <ComboBox ItemsSource="{Binding NiveauxEdition}" SelectedItem="{Binding NiveauEdition}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:OptionPoste"><TextBlock Text="{Binding Libelle}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+              </Grid>
+              <StackPanel Spacing="4">
+                <TextBlock Text="Biographie" Foreground="#9FB0C3" FontSize="12"/><TextBox Text="{Binding EditionBiographie}" AcceptsReturn="True"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Enregistrer les modifications" Command="{Binding EnregistrerModificationsCommand}"/>
+                <Button Content="Annuler" Command="{Binding AnnulerEditionCommand}"/>
+                <TextBlock Text="{Binding MessageEdition}" FontSize="12" Foreground="#FBBF24" VerticalAlignment="Center"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Profil sportif. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Profil sportif" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/> <!-- Titre de section. -->
+              <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="Club" Foreground="#9FB0C3" Width="90"/>
+                <TextBlock Text="{Binding Club}" Foreground="#E6EDF3"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="Pied fort" Foreground="#9FB0C3" Width="90"/>
+                <TextBlock Text="{Binding PiedFortLibelle}" Foreground="#E6EDF3"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="Taille" Foreground="#9FB0C3" Width="90"/>
+                <TextBlock Text="{Binding TailleAffiche}" Foreground="#E6EDF3"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="Numéro" Foreground="#9FB0C3" Width="90"/>
+                <TextBlock Text="{Binding NumeroAffiche}" Foreground="#E6EDF3"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Biographie. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="8">
+              <TextBlock Text="Biographie" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/> <!-- Titre de section. -->
+              <TextBlock Text="{Binding Biographie}" Foreground="#C9D4E0" TextWrapping="Wrap"/> <!-- Texte de la biographie. -->
+            </StackPanel>
+          </Border>
+
+          <!-- Galerie photos. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Galerie photos" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+              <ItemsControl ItemsSource="{Binding Photos}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="contracts:MediaResume">
+                    <Border Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,3">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Titre}" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#C9D4E0" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Text="Ajouter une photo" FontSize="13" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox Text="{Binding NouveauTitrePhoto}" Watermark="Titre de la photo"/>
+                <Button Content="Choisir une image…" Click="ChoisirPhotoGalerie_Click"/>
+                <Button Content="Ajouter" Command="{Binding AjouterPhotoGalerieCommand}"/>
+              </StackPanel>
+              <TextBlock Text="{Binding MessagePhoto}" FontSize="12" Foreground="#FBBF24" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Historique des matchs. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Historique des matchs" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/> <!-- Titre de section. -->
+              <ItemsControl ItemsSource="{Binding Historique}"> <!-- Liste des participations. -->
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:LigneMatchViewModel">
+                    <Border Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4">
+                      <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="{Binding Adversaire}" FontWeight="SemiBold" Foreground="#E6EDF3"/> <!-- Adversaire. -->
+                            <TextBlock Text="{Binding Competition}" FontSize="12" Foreground="#9FB0C3"/> <!-- Compétition. -->
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" Text="{Binding DateAffiche}" FontSize="12" Foreground="#9FB0C3" VerticalAlignment="Top"/> <!-- Date. -->
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <Border Background="#14263A" CornerRadius="6" Padding="8,2"> <!-- Pastille du poste. -->
+                            <TextBlock Text="{Binding PosteJoue}" FontSize="11" Foreground="#7DD3FC"/>
+                          </Border>
+                          <TextBlock Text="{Binding DetailAffiche}" FontSize="12" Foreground="#C9D4E0" VerticalAlignment="Center"/> <!-- Minutes, buts, passes. -->
+                        </StackPanel>
+                        <!-- Barre visuelle du temps de jeu. -->
+                        <Border Background="#1F2A37" CornerRadius="2" Height="4" Width="180" HorizontalAlignment="Left">
+                          <Border Background="#38BDF8" CornerRadius="2" Height="4" Width="{Binding LargeurMinutes}" HorizontalAlignment="Left"/>
+                        </Border>
+                        <TextBlock Text="{Binding DetailCompletAffiche}" FontSize="11" Foreground="#9FB0C3" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding ProvenanceAffichee}" FontSize="11" Foreground="#7DD3FC"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <!-- Analyse vidéo. -->
+          <Border Background="#121923" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="12" Padding="18">
+            <StackPanel Spacing="12">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Analyse vidéo" FontSize="16" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                <Button Content="＋ Nouveau clip vidéo" Command="{Binding OuvrirFormulaireClipCommand}" IsVisible="{Binding !FormulaireClipOuvert}"/>
+              </StackPanel>
+              <!-- Formulaire de nouveau clip. -->
+              <Border IsVisible="{Binding FormulaireClipOuvert}" Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="12">
+                <StackPanel Spacing="6">
+                  <TextBox Text="{Binding NouveauClipTitre}" Watermark="Titre du clip"/>
+                  <TextBox Text="{Binding NouveauClipDescription}" Watermark="Description (repères visuels)" AcceptsReturn="True"/>
+                  <ComboBox ItemsSource="{Binding MatchsPourClip}" SelectedItem="{Binding NouveauClipMatch}" HorizontalAlignment="Stretch"/>
+                  <CheckBox Content="Vidéo synthétique" IsChecked="{Binding NouveauClipSynthetique}"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Choisir un fichier MP4…" Click="ChoisirClipMp4_Click"/>
+                    <TextBlock Text="{Binding NouveauClipChemin}" FontSize="11" Foreground="#7DD3FC" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Créer le clip" Command="{Binding CreerClipCommand}"/>
+                    <Button Content="Annuler" Command="{Binding FermerFormulaireClipCommand}"/>
+                  </StackPanel>
+                  <TextBlock Text="{Binding MessageClipNouveau}" FontSize="12" Foreground="#FBBF24" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <!-- État vide : aucun clip pour ce joueur. -->
+              <Border IsVisible="{Binding AucunClip}" Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="14">
+                <TextBlock Text="Aucun clip vidéo associé à ce joueur. Seuls les trois profils de démonstration possèdent des extraits." Foreground="#9FB0C3" TextWrapping="Wrap"/>
+              </Border>
+              <!-- Clips associés. -->
+              <ItemsControl IsVisible="{Binding !AucunClip}" ItemsSource="{Binding Clips}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ClipItemViewModel">
+                    <Border Background="#0E1621" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,6">
+                      <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Grid.Column="0" Text="{Binding Titre}" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                          <Border Grid.Column="1" Background="#14263A" CornerRadius="6" Padding="8,2">
+                            <TextBlock Text="{Binding EtiquetteOrigine}" FontSize="11" Foreground="#7DD3FC"/>
+                          </Border>
+                        </Grid>
+                        <TextBlock Text="{Binding Description}" Foreground="#C9D4E0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding MatchAssocie}" FontSize="12" Foreground="#9FB0C3"/>
+                        <TextBlock Text="{Binding EtatFichier}" FontSize="12" Foreground="{Binding CouleurEtatFichier}"/>
+                        <Border Background="#1B2430" CornerRadius="6" Padding="10,6">
+                          <TextBlock Text="{Binding RepereCourant}" FontSize="12" Foreground="#E6EDF3" TextWrapping="Wrap"/>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <Button Content="Lancer la lecture" Command="{Binding OuvrirLecteurExterneCommand}"/>
+                          <Button Content="Associer un fichier MP4 local…" Click="AssocierMp4_Click"/>
+                        </StackPanel>
+                        <!-- Annotations minutées. -->
+                        <TextBlock Text="Annotations minutées" FontSize="13" FontWeight="SemiBold" Foreground="#E6EDF3" Margin="0,4,0,0"/>
+                        <ItemsControl ItemsSource="{Binding Annotations}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AnnotationItemViewModel">
+                              <Border Background="{Binding CouleurFond}" BorderBrush="#1F2A37" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,3">
+                                <StackPanel Spacing="6">
+                                  <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding MinutageAffiche}" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                                    <Button Grid.Column="1" Content="{Binding BoutonMinutage}" Command="{Binding AllerAuMinutageCommand}"/>
+                                  </Grid>
+                                  <Border Background="#1F2A37" CornerRadius="6" Padding="8,2" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding BadgeOrigine}" FontSize="11" Foreground="#7DD3FC"/>
+                                  </Border>
+                                  <TextBlock IsVisible="{Binding !EstBrouillon}" Text="{Binding Source.ActionObservee}" Foreground="#C9D4E0" TextWrapping="Wrap"/>
+                                  <StackPanel IsVisible="{Binding EstBrouillon}" Spacing="6">
+                                    <StackPanel Spacing="4">
+                                      <TextBlock Text="Seconde (s)" Foreground="#9FB0C3" FontSize="11"/>
+                                      <TextBox Text="{Binding SecondeModifiable}"/>
+                                    </StackPanel>
+                                    <StackPanel Spacing="4">
+                                      <TextBlock Text="Action observée" Foreground="#9FB0C3" FontSize="11"/>
+                                      <TextBox Text="{Binding TexteModifiable}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                      <Button Content="Valider" Command="{Binding ValiderCommand}"/>
+                                      <Button Content="Rejeter" Command="{Binding RejeterCommand}"/>
+                                    </StackPanel>
+                                  </StackPanel>
+                                  <TextBlock IsVisible="{Binding AModele}" Text="{Binding DetailModele}" FontSize="11" Foreground="#9FB0C3"/>
+                                  <Border IsVisible="{Binding AfficherAlerteIdentite}" Background="#451A03" CornerRadius="6" Padding="8,4">
+                                    <TextBlock Text="Identité incertaine : vérifier le numéro du joueur à l'écran." FontSize="11" Foreground="#FBBF24" TextWrapping="Wrap"/>
+                                  </Border>
+                                </StackPanel>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- Ajout manuel d'annotation. -->
+                        <StackPanel Spacing="6">
+                          <TextBlock Text="Ajouter une annotation manuelle" FontSize="13" FontWeight="SemiBold" Foreground="#E6EDF3"/>
+                          <StackPanel Spacing="4">
+                            <TextBlock Text="Seconde (s)" Foreground="#9FB0C3" FontSize="11"/>
+                            <TextBox Text="{Binding NouvelleSecondeTexte}"/>
+                          </StackPanel>
+                          <StackPanel Spacing="4">
+                            <TextBlock Text="Action observée" Foreground="#9FB0C3" FontSize="11"/>
+                            <TextBox Text="{Binding NouvelleActionTexte}" TextWrapping="Wrap"/>
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Ajouter" Command="{Binding AjouterAnnotationManuelleCommand}"/>
+                            <Button Content="Proposer un brouillon (IA)" Command="{Binding ProposerBrouillonCommand}"/>
+                          </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="{Binding MessageClip}" FontSize="12" Foreground="#FBBF24" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

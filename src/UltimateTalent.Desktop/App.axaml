@@ -1,0 +1,31 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UltimateTalent.Desktop.ViewModels"
+             xmlns:views="using:UltimateTalent.Desktop.Views"
+             x:Class="UltimateTalent.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+  <!-- Associe chaque écran (modèle de vue) à sa vue Avalonia. -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:JoueursViewModel">
+      <views:JoueursView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:FicheJoueurViewModel">
+      <views:FicheJoueurView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ClassementViewModel">
+      <views:ClassementView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ComparaisonViewModel">
+      <views:ComparaisonView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SaisieMatchViewModel">
+      <views:SaisieMatchView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PageIndisponibleViewModel">
+      <views:PageIndisponibleView />
+    </DataTemplate>
+  </Application.DataTemplates>
+</Application>
